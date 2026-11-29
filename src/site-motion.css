@@ -1,0 +1,174 @@
+/* Cross-document snapshots are a progressive enhancement for same-origin navigation. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    view-transition-name: ideastone-header;
+  }
+  ::view-transition-group(root),
+  ::view-transition-group(ideastone-header) {
+    animation: none;
+  }
+  ::view-transition-group(ideastone-header) {
+    z-index: 4;
+  }
+  ::view-transition-old(root),
+  ::view-transition-old(ideastone-header),
+  ::view-transition-new(ideastone-header) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: 180ms ease-out both ideastone-page-in;
+    mix-blend-mode: normal;
+  }
+  @keyframes ideastone-page-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .service-card .card-link > span,
+  .product-card .circle-link > span {
+    transition: transform 260ms cubic-bezier(0.2, 0.68, 0.22, 1);
+  }
+  .service-card:hover .card-link > span,
+  .service-card:focus-visible .card-link > span,
+  .product-card .circle-link:hover > span,
+  .product-card .circle-link:focus-visible > span {
+    transform: translate(3px, -3px);
+  }
+  .navigation.is-open {
+    animation: 320ms cubic-bezier(0.2, 0.68, 0.22, 1) both ideastone-nav-in;
+  }
+  @keyframes ideastone-nav-in {
+    from {
+      transform: translateY(-8px);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Off-white surfaces with small colour cues for each service category. */
+.hero {
+  background: radial-gradient(
+    ellipse at 82% 46%,
+    #ebf3ff 0%,
+    #f8fbff 39%,
+    #fff 72%
+  );
+}
+.intro-section {
+  background: linear-gradient(118deg, #eef5ff 14%, #f1f8fa 80%, #faf5ea);
+}
+.service-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: #edf4ff;
+}
+#ai-services .service-icon {
+  background: #f0edfa;
+  color: #6251a0;
+}
+#hardware .service-icon {
+  background: #fff2e3;
+  color: #885420;
+}
+.product-card .crm-visual {
+  background-color: #edf6f5;
+}
+.demo-times strong {
+  color: #163c36;
+  border-color: #add5cd;
+  background: #c4e4dc;
+}
+
+/* Step colours work with every industry tab. */
+.industry-nodes > span {
+  --node-light: #dbeaff;
+  --node-depth: #c7deff;
+  --node-edge: #79a9e7;
+  --node-glow: #a1c4f755;
+  --node-delay: 0ms;
+}
+.industry-nodes > span:nth-of-type(2) {
+  --node-light: #ffe9c9;
+  --node-depth: #fed6a1;
+  --node-edge: #da9e55;
+  --node-glow: #ecc18055;
+  --node-delay: 70ms;
+}
+.industry-nodes > span:nth-of-type(3) {
+  --node-light: #d5f0e8;
+  --node-depth: #b9e2d6;
+  --node-edge: #6eb6a6;
+  --node-glow: #90c9b655;
+  --node-delay: 140ms;
+}
+.industry-nodes > span:nth-of-type(4) {
+  --node-light: #eee3ff;
+  --node-depth: #decdf5;
+  --node-edge: #ac90da;
+  --node-glow: #b6a0de55;
+  --node-delay: 210ms;
+}
+.industry-nodes > span > i {
+  width: clamp(19px, 3.2vw, 34px);
+  height: clamp(19px, 3.2vw, 34px);
+  background:
+    linear-gradient(140deg, #fff6, transparent 48%),
+    linear-gradient(160deg, var(--node-light), var(--node-depth));
+  border-color: var(--node-edge);
+  box-shadow:
+    2px 3px 8px var(--node-glow),
+    inset 1px 1px #fff9;
+}
+.industry-nodes > b:first-of-type {
+  color: #7c9aca;
+}
+.industry-nodes > b:nth-of-type(2) {
+  color: #a78a60;
+}
+.industry-nodes > b:nth-of-type(3) {
+  color: #749d9b;
+}
+
+.voice-detail-preview {
+  display: grid;
+  justify-items: start;
+  padding-block: 35px 46px;
+}
+.voice-detail-preview .voice-preview {
+  width: min(100%, 440px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .industry-panel[data-revealed="true"] .industry-nodes > span > i {
+    animation: 530ms var(--node-delay) cubic-bezier(0.2, 0.7, 0.23, 1) both
+      industry-step-in;
+  }
+  @keyframes industry-step-in {
+    from {
+      transform: translateY(13px) rotate(21deg) scale(0.7);
+    }
+    to {
+      transform: translateY(0) rotate(45deg) scale(1);
+    }
+  }
+}

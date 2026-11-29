@@ -1,0 +1,11 @@
+node_modules
+dist
+.data
+.env
+.env.*
+.git
+test-results
+*.sqlite*
+*.db
+*.csv
+*.log

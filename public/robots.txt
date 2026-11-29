@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Review build. Enable indexing and add the canonical sitemap only after launch approval.
