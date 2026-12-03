@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { validateEnquiry } from "../lib/validation.mjs";
 import { services } from "../lib/services.mjs";
 import { track, device } from "./analytics";
+// Static hosting (no Node server): set VITE_FORM_ENDPOINT at build time to send enquiries by email.
+const STATIC_FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || "";
 export default function EnquiryForm({ context = "General enquiry" }) {
   const enquiryHint = services.find(
     ({ name }) => name === context,
@@ -82,6 +84,45 @@ export default function EnquiryForm({ context = "General enquiry" }) {
     const controller = new AbortController(),
       timeout = setTimeout(() => controller.abort(), 15000);
     try {
+      if (STATIC_FORM_ENDPOINT) {
+        if (values.companyWebsite) throw new Error("Your enquiry could not be sent.");
+        const ref =
+          "IDE-" +
+          new Date().toISOString().slice(0, 10).replace(/-/g, "") +
+          "-" +
+          submission.current.slice(0, 6).toUpperCase();
+        const response = await fetch(STATIC_FORM_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: "Website enquiry " + ref + " — " + context,
+            _template: "table",
+            _captcha: "false",
+            _replyto: values.email,
+            Reference: ref,
+            Service: context,
+            Name: values.name,
+            Email: values.email,
+            Phone: values.countryCode + " " + values.phone,
+            Requirement: values.requirement,
+            "Source page": attribution.current.sourceURL,
+            Device: attribution.current.device,
+          }),
+          signal: controller.signal,
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || String(data.success) !== "true")
+          throw new Error(
+            "Your enquiry could not be sent. Please retry or email info@ideastone.in.",
+          );
+        setReference(ref);
+        setStatus("success");
+        track("enquiry_submit_success", context);
+        return;
+      }
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: {

@@ -85,6 +85,7 @@ export function track(name, service = "General enquiry") {
     if (session) clearSession();
     return;
   }
+  if (import.meta.env.VITE_FORM_ENDPOINT) return; // static hosting has no /api/events
   const id = measurementSession();
   if (!id) return;
   fetch("/api/events", {
