@@ -68,7 +68,9 @@ export default function EnquiryForm({ context = "General enquiry" }) {
     locked.current = true;
     setStatus("loading");
     setMessage("");
-    submission.current ||= crypto.randomUUID();
+    submission.current ||=
+      globalThis.crypto?.randomUUID?.() ||
+      Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
     if (!attribution.current) {
       let entry = {};
       try {
