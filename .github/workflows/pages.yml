@@ -20,7 +20,7 @@ jobs:
     env:
       APP_ORIGIN: https://ideastone.in
       # Set to "true" once the content is approved, so search engines can index the site.
-      PUBLIC_INDEXING: "false"
+      PUBLIC_INDEXING: "true"
       # Enquiries are emailed to info@ideastone.in through FormSubmit (free).
       VITE_FORM_ENDPOINT: https://formsubmit.co/ajax/info@ideastone.in
     steps:
