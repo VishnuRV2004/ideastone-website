@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { routes } from "../lib/routes.mjs";
 
 const dist = new URL("../dist/", import.meta.url).pathname;
-const origin = (process.env.APP_ORIGIN || "https://ideastone.in").replace(/\/$/, "");
+const origin = (process.env.APP_ORIGIN || "https://www.ideastone.in").replace(/\/$/, "");
 const indexing = process.env.PUBLIC_INDEXING === "true";
 const escape = (s) =>
   String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);

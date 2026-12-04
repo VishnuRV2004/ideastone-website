@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      APP_ORIGIN: https://ideastone.in
+      APP_ORIGIN: https://www.ideastone.in
       # Set to "true" once the content is approved, so search engines can index the site.
       PUBLIC_INDEXING: "true"
       # Enquiries are emailed to info@ideastone.in through FormSubmit (free).
