@@ -532,3 +532,11 @@ figure { margin: 0; }
 
 .ind-list + .h3 { margin-top: 56px; }
 .h3 + .ind-list { margin-top: 16px; }
+
+/* Tabs (industries) and the enquiry hint */
+[role=tab][aria-selected=true] { color: var(--text); }
+[role=tab][aria-selected=true] .mono { color: var(--accent); }
+[role=tabpanel] { animation: faq-in 400ms var(--ease); }
+[role=tabpanel][hidden] { display: none; }
+[data-tabs] .flow { margin-top: 40px; }
+.field__hint { color: var(--text-2); font-size: 14px; line-height: 1.5; }

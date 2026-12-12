@@ -49,6 +49,29 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  /* Tabs: every panel is in the page; show one at a time. Arrow keys move between tabs. */
+  $$("[data-tabs]").forEach((box) => {
+    const tabs = $$("[role=tab]", box);
+    const pick = (i, focus) => {
+      tabs.forEach((tab, k) => {
+        tab.setAttribute("aria-selected", k === i);
+        tab.tabIndex = k === i ? 0 : -1;
+        $("#" + tab.getAttribute("aria-controls")).hidden = k !== i;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", (e) => { e.preventDefault(); pick(i); });
+      tab.addEventListener("keydown", (e) => {
+        const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        pick((next + tabs.length) % tabs.length, true);
+      });
+    });
+    pick(0);
+  });
+
   /* Enquiry form: inline validation, then hand off to the visitor's mail app.
      ponytail: mailto hand-off, no backend here; point submit at the live enquiry endpoint when deploying. */
   const form = $("#enquiry");
@@ -59,6 +82,10 @@
     form.requirement.addEventListener("input", () => (reqCount.textContent = `${fmt(form.requirement.value.length)} / 4,000`));
     const topic = new URLSearchParams(location.search).get("topic");   /* e.g. contact.html?topic=3D%20printing */
     if (topic && [...form.topic.options].some((o) => o.value === topic)) form.topic.value = topic;
+    /* What to include, for the chosen topic (hints are added at build time from lib/services.mjs) */
+    const hints = JSON.parse(form.dataset.hints || "{}"), hint = $("#req-hint");
+    const showHint = () => { hint.textContent = hints[form.topic.value] || ""; hint.hidden = !hint.textContent; };
+    if (hint) { form.topic.addEventListener("change", showHint); showHint(); }
     const rules = {
       name: (v) => (v ? "" : "Enter your full name"),
       email: (v) => (!v ? "Enter your email address" : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Enter an email like you@company.com"),
@@ -156,7 +183,7 @@
       .from(".hero__caption, .hero__scroll", { opacity: 0, duration: 0.8 }, ">-0.2");
 
     /* One entrance for everything else: a short fade and rise, once */
-    const reveal = $$(".assure li, .statement .meta, .statement__body, .work__head > *, .panel__text > *, .panel__visual, .products .meta, .products .h2, .products__lede, .product, .industries .meta, .industries .h2, .industries__lede, .ind-list li, .flow, .approach__intro > *, .tagline__text, .tagline__body > *, .faq__intro > *, .faq details, .contact .meta, .contact__title, .contact__lede, .contact__item, .contact__note, .enquiry");
+    const reveal = $$(".assure li, .statement .meta, .statement__body, .work__head > *, .panel__text > *, .panel__visual, .products .meta, .products .h2, .products__lede, .product, .industries .meta, .industries .h2, .industries__lede, .ind-list li, .flow, .approach__intro > *, .tagline__text, .tagline__body > *, .faq__intro > *, .faq details, .contact .meta, .contact__title, .contact__lede, .contact__item, .contact__note, .enquiry").filter((el) => !el.matches("[role=tabpanel]")); /* tab panels switch on click, never hidden by scroll */
     gsap.set(reveal, { opacity: 0, y: 16 });
     ScrollTrigger.batch(reveal, {
       start: "top 90%",

@@ -204,9 +204,15 @@ function servicePage(s, group) {
     </div>
   </section>
   <section class="prose">
-    <div class="wrap"><p>Final scope, integrations, delivery, exclusions and support are agreed in your proposal.</p></div>
+    <div class="wrap">
+      <p>Final scope, integrations, delivery, exclusions and support are agreed in your proposal.</p>
+      ${s.enquiryHint ? `<h2>What to include in your enquiry</h2>\n      <p>${escape(s.enquiryHint)}</p>` : ""}
+    </div>
   </section>
-` + cta.replace('href="contact.html"', `href="contact.html?topic=${encodeURIComponent(s.name)}"`)
+` +
+    cta
+      .replace('href="contact.html"', `href="contact.html?topic=${encodeURIComponent(s.name)}"`)
+      .replace(">Discuss your project<", `>${escape(s.enquiryLabel || "Discuss your project")}<`)
   );
 }
 
@@ -272,7 +278,7 @@ async function body(path) {
   if (path === "/contact")
     html = html
       .replace(/(<select name="topic">)[\s\S]*?(<\/select>)/, `$1${topics.map((t) => `<option>${escape(t)}</option>`).join("")}$2`)
-      .replace('<form class="enquiry"', `<form class="enquiry" data-endpoint="${escape(formEndpoint)}"`);
+      .replace('<form class="enquiry"', `<form class="enquiry" data-endpoint="${escape(formEndpoint)}" data-hints="${escape(JSON.stringify(Object.fromEntries(services.filter((s) => s.enquiryHint).map((s) => [s.name, s.enquiryHint]))))}"`);
   return html;
 }
 
